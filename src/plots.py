@@ -31,11 +31,16 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")
+# В обычном скрипте нужен Agg, чтобы рисовать без окна.
+# В ноутбуке (Colab, Jupyter) backend не трогаем — иначе график
+# не покажется прямо в ячейке.
+if "ipykernel" not in sys.modules:
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, median_filter
