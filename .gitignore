@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+python/output/
+data/raw/
+*.zip
+.DS_Store

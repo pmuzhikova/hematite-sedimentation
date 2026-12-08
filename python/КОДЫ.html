@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Все коды проекта: Python-вкладки</title>
+<style>
+:root {
+  --ink: #2b2724;
+  --muted: #6e645f;
+  --hematite: #7b1e1e;
+  --accent: #c17850;
+  --cream: #faf7f2;
+  --line: #e2d3c4;
+  --soft: #f4ece3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e9ded2;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+header {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 20px 10px;
+}
+h1 {
+  margin: 0 0 8px;
+  color: var(--hematite);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+}
+.lead { color: var(--muted); max-width: 850px; }
+.intro {
+  max-width: 1180px;
+  margin: 0 auto 14px;
+  padding: 16px 20px;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+}
+.intro h2 { margin: 0 0 8px; color: var(--hematite); font-size: 18px; }
+.intro ol { margin: 0 0 0 20px; padding: 0; }
+.intro li { margin: 4px 0; }
+.intro code { background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+.tabs {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  background: #e9ded2;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  z-index: 5;
+}
+.tab-btn {
+  border: 1px solid var(--line);
+  background: #fffdf9;
+  color: var(--ink);
+  padding: 7px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.tab-btn:hover { border-color: var(--accent); }
+.tab-btn.active {
+  background: var(--hematite);
+  color: #fff;
+  border-color: var(--hematite);
+}
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+.panel {
+  display: none;
+  background: #fffdf9;
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.panel.active { display: block; }
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.panel-head h2 { margin: 0 0 6px; color: var(--hematite); font-size: 19px; }
+.panel-head code { color: var(--muted); font-size: 12px; }
+pre {
+  margin: 0;
+  background: #f7f0e8;
+  border-left: 4px solid var(--hematite);
+  padding: 14px 16px;
+  overflow-x: auto;
+  max-height: 72vh;
+}
+pre code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: pre;
+}
+@media (max-width: 700px) {
+  .tabs { position: static; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Все коды проекта: Python-вкладки</h1>
+  <p class="lead">15 отдельных файлов: загрузка видео, калибровка, карта плотности,
+  профили, ЛПП, скорости и диаметры. Каждая кнопка — отдельная вкладка с полным кодом.</p>
+</header>
+<section class="intro">
+  <h2>Как работает загрузка видео</h2>
+  <ol>
+    <li><code>cv2.VideoCapture(path)</code> открывает MP4 и кодек через FFmpeg.</li>
+    <li><code>isOpened()</code> проверяет, что файл читается.</li>
+    <li><code>CAP_PROP_FPS</code> и <code>CAP_PROP_FRAME_COUNT</code> дают частоту и число кадров.</li>
+    <li><code>read()</code> возвращает <code>(ok, frame)</code>; кадр — массив NumPy в BGR.</li>
+    <li>Для показа в matplotlib переводим BGR → RGB через <code>cv2.cvtColor</code>.</li>
+    <li>В конце — <code>cap.release()</code>. Длинное видео читаем потоково, не храним всё в памяти.</li>
+  </ol>
+</section>
+<nav class="tabs">
+  <button class="tab-btn active" data-index="0">00. Загрузка видео</button><button class="tab-btn" data-index="1">Общая загрузка</button><button class="tab-btn" data-index="2">01. Калибровка</button><button class="tab-btn" data-index="3">02. Калибровка в BGR</button><button class="tab-btn" data-index="4">03. Остатки калибровки</button><button class="tab-btn" data-index="5">04. Развёртка</button><button class="tab-btn" data-index="6">05. Карта плотности</button><button class="tab-btn" data-index="7">06. Профили</button><button class="tab-btn" data-index="8">07. Среднее и масса</button><button class="tab-btn" data-index="9">08. Градиенты</button><button class="tab-btn" data-index="10">09. Высоты</button><button class="tab-btn" data-index="11">10. ЛПП</button><button class="tab-btn" data-index="12">11. Скорости</button><button class="tab-btn" data-index="13">12. Диаметры Стокса</button><button class="tab-btn" data-index="14">99. Все графики</button>
+</nav>
+<main>
+  <section class="panel active" id="panel-0">
+  <div class="panel-head">
+    <h2>00. Загрузка видео</h2>
+    <code>00_video_loader.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;00. Загрузка видео: как это работает.
+
+Что делает скрипт:
+
+1. Открывает `videos/No Tracking.mp4` и `videos/Tracking.mp4`.
+2. Печатает FPS, число кадров, размер кадра и длительность.
+3. Читает кадры потоково через `cv2.VideoCapture.read()`.
+4. Сохраняет начало, середину и конец каждого клипа.
+5. Строит цветовую развёртку «высота–время» по клипу.
+6. Считает дрожание кадра через фазовую корреляцию.
+7. Складывает результаты в `python/output/`.
+
+Запуск:
+
+    py -3.12 python/00_video_loader.py
+
+Важно: это короткие демо-клипы по 5,53 с, а не полный 6-часовой опыт.
+Полный количественный анализ идёт по 355 полосам в `data/pre/`.
+&quot;&quot;&quot;
+
+from pathlib import Path
+import shutil
+import tempfile
+
+import cv2
+import numpy as np
+import matplotlib
+
+matplotlib.use(&quot;Agg&quot;)
+import matplotlib.pyplot as plt
+
+
+def find_root() -&gt; Path:
+    here = Path(__file__).resolve().parents[1]
+    candidates = [
+        here,
+        Path.cwd(),
+        Path.cwd().parent,
+        Path(&quot;/content/hematite-sedimentation&quot;),
+    ]
+    for candidate in candidates:
+        if (candidate / &quot;videos&quot;).exists():
+            return candidate
+    return here
+
+
+ROOT = find_root()
+VIDEOS = ROOT / &quot;videos&quot;
+OUT = ROOT / &quot;python&quot; / &quot;output&quot;
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def open_capture(path: Path) -&gt; cv2.VideoCapture:
+    &quot;&quot;&quot;Открывает видео; при проблеме с кириллицей копирует во временный путь.&quot;&quot;&quot;
+    cap = cv2.VideoCapture(str(path))
+    if cap.isOpened():
+        return cap
+    cap.release()
+
+    tmp_dir = Path(tempfile.gettempdir()) / &quot;hematite_videos&quot;
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_path = tmp_dir / path.name
+    if not tmp_path.exists():
+        shutil.copy2(path, tmp_path)
+    print(&quot;  путь с кириллицей не открылся, читаю копию:&quot;, tmp_path)
+    return cv2.VideoCapture(str(tmp_path))
+
+
+def read_video(path: Path):
+    &quot;&quot;&quot;Читает все кадры клипа и возвращает (frames, metadata).&quot;&quot;&quot;
+    cap = open_capture(path)
+    if not cap.isOpened():
+        raise FileNotFoundError(f&quot;Не открывается видео: {path}&quot;)
+
+    fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+    count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+    height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+
+    frames = []
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        frames.append(frame)
+    cap.release()
+
+    meta = {
+        &quot;file&quot;: path.name,
+        &quot;fps&quot;: fps,
+        &quot;frames&quot;: len(frames),
+        &quot;width&quot;: width,
+        &quot;height&quot;: height,
+        &quot;duration&quot;: len(frames) / fps if fps else 0.0,
+    }
+    return frames, meta
+
+
+def save_png(path: Path, image: np.ndarray) -&gt; None:
+    &quot;&quot;&quot;Сохраняет PNG без проблем с кириллицей в пути.&quot;&quot;&quot;
+    ok, buffer = cv2.imencode(&quot;.png&quot;, image)
+    if not ok:
+        raise RuntimeError(f&quot;Не удалось закодировать PNG: {path}&quot;)
+    path.write_bytes(buffer.tobytes())
+
+
+def row_color_over_time(frames):
+    &quot;&quot;&quot;(высота, ширина, 3) -&gt; (высота, время, 3), среднее по ширине.&quot;&quot;&quot;
+    return np.stack([frame.astype(float).mean(axis=1) for frame in frames], axis=1)
+
+
+def motion_energy(frames):
+    &quot;&quot;&quot;Сдвиг соседних кадров в пикселях через фазовую корреляцию.&quot;&quot;&quot;
+    prev = cv2.cvtColor(frames[0], cv2.COLOR_BGR2GRAY).astype(np.float32)
+    values = []
+    for frame in frames[1:]:
+        cur = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        (dx, dy), _ = cv2.phaseCorrelate(prev, cur)
+        values.append(float(np.hypot(dx, dy)))
+        prev = cur
+    return np.asarray(values)
+
+
+def main() -&gt; None:
+    names = (&quot;No Tracking.mp4&quot;, &quot;Tracking.mp4&quot;)
+    info_lines = []
+    loaded = {}
+
+    print(&quot;Загрузка видео через OpenCV&quot;)
+    print(&quot;Корень проекта:&quot;, ROOT)
+    print(&quot;Папка видео:&quot;, VIDEOS)
+
+    for name in names:
+        path = VIDEOS / name
+        if not path.exists():
+            raise FileNotFoundError(f&quot;Нет файла: {path}&quot;)
+
+        frames, meta = read_video(path)
+        loaded[name] = frames
+        info_lines.append(str(meta))
+
+        print(f&quot;\n{name}&quot;)
+        print(f&quot;  кадров: {meta[&#x27;frames&#x27;]}&quot;)
+        print(f&quot;  размер: {meta[&#x27;width&#x27;]}x{meta[&#x27;height&#x27;]}&quot;)
+        print(f&quot;  FPS: {meta[&#x27;fps&#x27;]:.1f}&quot;)
+        print(f&quot;  длительность: {meta[&#x27;duration&#x27;]:.2f} с&quot;)
+
+        slug = name.lower().replace(&quot; &quot;, &quot;_&quot;).replace(&quot;.mp4&quot;, &quot;&quot;)
+        indices = {
+            &quot;start&quot;: 0,
+            &quot;middle&quot;: len(frames) // 2,
+            &quot;end&quot;: len(frames) - 1,
+        }
+        for label, idx in indices.items():
+            save_png(OUT / f&quot;{slug}_{label}.png&quot;, frames[idx])
+
+        arr = row_color_over_time(frames)
+        rgb = arr[:, :, ::-1] / 255.0
+        fig, ax = plt.subplots(figsize=(8, 4.5))
+        ax.imshow(rgb, aspect=&quot;auto&quot;, origin=&quot;upper&quot;)
+        ax.set_xlabel(&quot;время клипа, кадр&quot;)
+        ax.set_ylabel(&quot;строка сверху вниз&quot;)
+        ax.set_title(f&quot;Цветовая развёртка: {name}&quot;)
+        fig.tight_layout()
+        fig.savefig(OUT / f&quot;{slug}_kymogram.png&quot;, dpi=160, bbox_inches=&quot;tight&quot;)
+        plt.close(fig)
+
+    # Контактный лист: два клипа × три кадра.
+    fig, axes = plt.subplots(2, 3, figsize=(9, 7))
+    for row, name in enumerate(names):
+        frames = loaded[name]
+        for col, idx in enumerate((0, len(frames) // 2, len(frames) - 1)):
+            ax = axes[row, col]
+            ax.imshow(cv2.cvtColor(frames[idx], cv2.COLOR_BGR2RGB))
+            ax.set_title(f&quot;{name}, кадр {idx}&quot;)
+            ax.axis(&quot;off&quot;)
+    fig.tight_layout()
+    fig.savefig(OUT / &quot;contact_sheet.png&quot;, dpi=160, bbox_inches=&quot;tight&quot;)
+    plt.close(fig)
+
+    # Дрожание кадра.
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    for name in names:
+        values = motion_energy(loaded[name])
+        ax.plot(np.arange(1, len(loaded[name])), values, label=name, lw=1.3)
+    ax.set_xlabel(&quot;номер кадра&quot;)
+    ax.set_ylabel(&quot;сдвиг, пикселей&quot;)
+    ax.set_title(&quot;Дрожание кадра: соседние кадры&quot;)
+    ax.legend()
+    ax.grid(alpha=0.25, ls=&quot;:&quot;)
+    fig.tight_layout()
+    fig.savefig(OUT / &quot;motion.png&quot;, dpi=160, bbox_inches=&quot;tight&quot;)
+    plt.close(fig)
+
+    (OUT / &quot;video_info.txt&quot;).write_text(&quot;\n&quot;.join(info_lines) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)
+
+    print(&quot;\nГотово. Результаты:&quot;)
+    print(&quot; &quot;, OUT)
+    print(&quot;  contact_sheet.png, motion.png, *_kymogram.png, *_start/middle/end.png&quot;)
+    print(&quot;\nПочему это работает: VideoCapture читает кадр за кадром, а не весь файл сразу.&quot;)
+    print(&quot;Кадр — это numpy-массив (высота, ширина, 3) в порядке BGR.&quot;)
+    print(&quot;Это короткие демо-клипы по 5,53 с, а не полный 6-часовой опыт.&quot;)
+    print(&quot;Полный количественный анализ идёт по 355 полосам в data/pre/.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+</section><section class="panel" id="panel-1">
+  <div class="panel-head">
+    <h2>Общая загрузка</h2>
+    <code>_boot.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;Общая загрузка для Python-вкладок.
+
+Файл ищет корень проекта, подключает `src/plots.py` и даёт две функции:
+
+    load()       читает калибровку, JSON и все 355 полос;
+    show_path()  печатает путь к готовому рисунку.
+
+Запускать напрямую не нужно: его импортируют остальные файлы.
+&quot;&quot;&quot;
+
+from pathlib import Path
+import sys
+
+
+def _find_root(marker: str) -&gt; Path:
+    &quot;&quot;&quot;Ищет папку проекта по маркеру: data/pre или videos.&quot;&quot;&quot;
+    here = Path(__file__).resolve().parents[1]
+    candidates = [
+        here,
+        Path.cwd(),
+        Path.cwd().parent,
+        Path(&quot;/content/hematite-sedimentation&quot;),
+    ]
+    for candidate in candidates:
+        if (candidate / marker).exists():
+            return candidate
+    return here
+
+
+ROOT = _find_root(&quot;data/pre&quot;)
+if not (ROOT / &quot;data&quot; / &quot;pre&quot;).exists():
+    ROOT = _find_root(&quot;videos&quot;)
+
+sys.path.insert(0, str(ROOT / &quot;src&quot;))
+import plots  # noqa: E402
+
+
+def load():
+    &quot;&quot;&quot;Читает все полосы и возвращает словарь с полем rho.&quot;&quot;&quot;
+    return plots.load_data()
+
+
+def show_path(path: Path) -&gt; Path:
+    &quot;&quot;&quot;Печатает, где лежит готовый файл, и проверяет его существование.&quot;&quot;&quot;
+    path = Path(path)
+    print(&quot;Готово:&quot;, path)
+    print(&quot;Файл существует:&quot;, path.exists())
+    return path
+</code></pre>
+</section><section class="panel" id="panel-2">
+  <div class="panel-head">
+    <h2>01. Калибровка</h2>
+    <code>01_calibration.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;01. Калибровка.
+
+Шесть эталонов, проекция цвета t и прямая ρ = k·t + b.
+
+Запуск:
+
+    py -3.12 python/01_calibration.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_calibration(data)
+show_path(plots.FIG_DIR / &quot;01_калибровка.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-3">
+  <div class="panel-head">
+    <h2>02. Калибровка в BGR</h2>
+    <code>02_calibration_3d.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;02. Калибровка в BGR.
+
+Облако цветов эталонов и главная ось SVD; видно, что цвет почти одномерен.
+
+Запуск:
+
+    py -3.12 python/02_calibration_3d.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_calibration_3d(data)
+show_path(plots.FIG_DIR / &quot;02_калибровка_3d.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-4">
+  <div class="panel-head">
+    <h2>03. Остатки калибровки</h2>
+    <code>03_residuals.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;03. Остатки калибровки.
+
+Насколько точки отклоняются от прямой; ошибка в мг/л и RMSE.
+
+Запуск:
+
+    py -3.12 python/03_residuals.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_calibration_residuals(data)
+show_path(plots.FIG_DIR / &quot;03_остатки_калибровки.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-5">
+  <div class="panel-head">
+    <h2>04. Развёртка</h2>
+    <code>04_kymogram.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;04. Развёртка.
+
+Цветовая кимограмма «высота–время»: как столб светлеет сверху вниз.
+
+Запуск:
+
+    py -3.12 python/04_kymogram.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_kymogram(data)
+show_path(plots.FIG_DIR / &quot;04_развёртка.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-6">
+  <div class="panel-head">
+    <h2>05. Карта плотности</h2>
+    <code>05_density_map.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;05. Карта плотности.
+
+Поле ρ(x, t) после калибровки каждого пикселя полосы.
+
+Запуск:
+
+    py -3.12 python/05_density_map.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_density_map(data)
+show_path(plots.FIG_DIR / &quot;05_карта_плотности.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-7">
+  <div class="panel-head">
+    <h2>06. Профили</h2>
+    <code>06_profiles.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;06. Профили.
+
+Профили ρ(x) в моменты 0, 1, 2, 4 и 6 ч; низ плотнее верха.
+
+Запуск:
+
+    py -3.12 python/06_profiles.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_profiles(data)
+show_path(plots.FIG_DIR / &quot;06_профили.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-8">
+  <div class="panel-head">
+    <h2>07. Среднее и масса</h2>
+    <code>07_mean_mass.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;07. Среднее и масса.
+
+Средняя плотность и интегральная масса в рабочей области.
+
+Запуск:
+
+    py -3.12 python/07_mean_mass.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_mean_mass(data)
+show_path(plots.FIG_DIR / &quot;07_среднее_и_масса.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-9">
+  <div class="panel-head">
+    <h2>08. Градиенты</h2>
+    <code>08_gradients.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;08. Градиенты.
+
+Производные ∂ρ/∂x и ∂ρ/∂t; слабый градиент — нет резкого фронта.
+
+Запуск:
+
+    py -3.12 python/08_gradients.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_gradients(data)
+show_path(plots.FIG_DIR / &quot;08_градиенты.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-10">
+  <div class="panel-head">
+    <h2>09. Высоты</h2>
+    <code>09_heights.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;09. Высоты.
+
+Плотность на высотах 20, 100 и 180 мм от дна.
+
+Запуск:
+
+    py -3.12 python/09_heights.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_heights(data)
+show_path(plots.FIG_DIR / &quot;09_высоты.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-11">
+  <div class="panel-head">
+    <h2>10. ЛПП</h2>
+    <code>10_lpp.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;10. ЛПП.
+
+Линии постоянной плотности, их положение x(t) и скорости.
+
+Запуск:
+
+    py -3.12 python/10_lpp.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_lpp(data)
+show_path(plots.FIG_DIR / &quot;10_ЛПП.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-12">
+  <div class="panel-head">
+    <h2>11. Скорости</h2>
+    <code>11_speeds.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;11. Скорости.
+
+Три определения скорости: средняя, поток массы, изолинии.
+
+Запуск:
+
+    py -3.12 python/11_speeds.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_speeds(data)
+show_path(plots.FIG_DIR / &quot;11_скорости.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-13">
+  <div class="panel-head">
+    <h2>12. Диаметры Стокса</h2>
+    <code>12_stokes.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;12. Диаметры Стокса.
+
+Эквивалентный диаметр сферы, оседающей с той же скоростью.
+
+Запуск:
+
+    py -3.12 python/12_stokes.py
+&quot;&quot;&quot;
+
+from _boot import load, plots, show_path
+
+data = load()
+plots.plot_stokes(data)
+show_path(plots.FIG_DIR / &quot;12_диаметры_Стокса.png&quot;)
+</code></pre>
+</section><section class="panel" id="panel-14">
+  <div class="panel-head">
+    <h2>99. Все графики</h2>
+    <code>99_all_graphs.py</code>
+  </div>
+  <pre><code>&quot;&quot;&quot;99. Все 12 графиков подряд.
+
+Запуск:
+
+    py -3.12 python/99_all_graphs.py
+
+Скрипт использует уже готовые функции из `src/plots.py`, поэтому каждый
+график можно запускать и отдельно — файлами 01…12.
+&quot;&quot;&quot;
+
+from _boot import load, plots
+
+FUNCTIONS = [
+    plots.plot_calibration,
+    plots.plot_calibration_3d,
+    plots.plot_calibration_residuals,
+    plots.plot_kymogram,
+    plots.plot_density_map,
+    plots.plot_profiles,
+    plots.plot_mean_mass,
+    plots.plot_gradients,
+    plots.plot_heights,
+    plots.plot_lpp,
+    plots.plot_speeds,
+    plots.plot_stokes,
+]
+
+data = load()
+for function in FUNCTIONS:
+    print(&quot;Строю:&quot;, function.__name__)
+    function(data)
+
+print(&quot;Готово. Все графики:&quot;, plots.FIG_DIR)
+</code></pre>
+</section>
+</main>
+<script>
+const buttons = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+buttons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const index = button.dataset.index;
+    buttons.forEach((b) => b.classList.remove('active'));
+    panels.forEach((p) => p.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById('panel-' + index).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

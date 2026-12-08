@@ -1,0 +1,86 @@
+{
+  "n_frames": 355,
+  "n_rows": 270,
+  "time_start_s": 0.0,
+  "time_end_s": 21486.0,
+  "duration_h": 5.968333333333334,
+  "height_mm": 197.79411764705884,
+  "px2mm_coeff": 0.7352941176470589,
+  "rho_min": 0.28079625594409957,
+  "rho_max": 0.9723071021974323,
+  "rho_mean": 0.544017824512134,
+  "rho_initial_mean": 0.9192164409784589,
+  "rho_final_mean": 0.3275048433897395,
+  "rho_drop": 0.5917115975887194,
+  "top_initial": 0.8736613514869105,
+  "top_final": 0.28546373481729653,
+  "bottom_initial": 0.962214540252635,
+  "bottom_final": 0.3787451020922225,
+  "mass_initial_rel": 100.0,
+  "mass_final_rel": 35.62243209596104,
+  "mass_loss_percent": 64.37756790403895,
+  "mean_slope_g_per_l_per_h": -0.0930710074088978,
+  "mean_linear_r2": 0.9622098321577643,
+  "mean_quadratic_coeff": [
+    0.01181148825460637,
+    -0.16364052396303563,
+    0.892220288387668
+  ],
+  "mean_quadratic_r2": 0.9991816465955778,
+  "mass_slope_initial_percent_per_h": -17.80522963322154,
+  "mass_quadratic_coeff": [
+    1.2854759805700962,
+    -17.80522963322154,
+    97.05863834643911
+  ],
+  "mass_quadratic_r2": 0.9991808221498856,
+  "drho_dx_mean": -0.000635655008191711,
+  "drho_dx_min": -0.009948302033952099,
+  "drho_dx_max": 0.0049741510169761805,
+  "effective_velocity_mm_per_h": 20.02672816575222,
+  "stokes_diameter_um_water": 1.5601319708308228,
+  "reynolds_stokes": 8.64433638411042e-06,
+  "diffusion_coefficient_m2_s": 2.7470906805865656e-13,
+  "peclet_column": 4005418.304794308,
+  "phi0_volume_fraction": 0.00021875688742942857,
+  "hindered_factor": 0.9988848400806162,
+  "front_levels": [
+    {
+      "level_g_per_l": 0.6,
+      "speed_mm_per_h": 173.75875941461615,
+      "r2": 0.8847926921159599,
+      "n_points": 63
+    },
+    {
+      "level_g_per_l": 0.65,
+      "speed_mm_per_h": 223.99198056185705,
+      "r2": 0.931733610716631,
+      "n_points": 50
+    },
+    {
+      "level_g_per_l": 0.7,
+      "speed_mm_per_h": 264.71027524593296,
+      "r2": 0.9381141103395199,
+      "n_points": 46
+    },
+    {
+      "level_g_per_l": 0.75,
+      "speed_mm_per_h": 268.3313987935761,
+      "r2": 0.8963293650452944,
+      "n_points": 42
+    },
+    {
+      "level_g_per_l": 0.8,
+      "speed_mm_per_h": 298.11682826356014,
+      "r2": 0.8991158087153146,
+      "n_points": 38
+    }
+  ],
+  "assumptions": {
+    "fluid": "water at 20 C",
+    "rho_particle_kg_m3": 5200.0,
+    "rho_fluid_kg_m3": 998.0,
+    "eta_pa_s": 0.001002,
+    "temperature_k": 293.15
+  }
+}
